@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Delivery route planner</title>
+<meta name="description" content="Put the day's deliveries on a map of Riyadh and it works out which van goes where.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/theme.css">
+<!-- "live" switches the movement on. Visitors who turned animations off on their device get a still page. -->
+<script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.className = 'live';</script>
+<script src="js/react/react.js" defer></script>
+<script src="js/react/react-dom.js" defer></script>
+<script src="js/react/htm.js" defer></script>
+<script src="js/react-parts.js" defer></script>
+<script src="js/riyadh.js" defer></script>
+<script src="js/routes.js" defer></script>
+<script src="js/start.js" defer></script>
+</head>
+<body>
+<main class="page project" data-page="routes" style="--p:var(--routes)">
+  <header class="project-top">
+    <h1>Delivery route planner</h1>
+    <div class="project-intro">
+      <p class="lead">Put the day's deliveries on the map. It works out which van takes which ones, and the quickest order to drive them.</p>
+      <p class="made-with">React, JavaScript, OpenStreetMap</p>
+    </div>
+  </header>
+  <!-- The planner itself. React draws it: see js/routes.js -->
+  <div class="try" data-react="Routes"></div>
+  <section class="how">
+    <h2>How it works</h2>
+    <ol>
+      <li><h3>Real streets</h3><p>The map is made from OpenStreetMap: 18,845 crossings, and for every piece of street between them how long it is and how fast you can drive. One-way streets stay one-way.</p></li>
+      <li><h3>The quickest way</h3><p>From each stop it spreads out through the city, always carrying on from the crossing it can reach first. After a few milliseconds it knows the quickest way to everywhere. That is Dijkstra's method.</p></li>
+      <li><h3>The best order</h3><p>Nobody can try every order of twenty stops. So it starts with a simple plan and keeps making it better: move a stop, swap two, turn a part around. In <a href="tests/planner.html" target="_blank">253 small tests</a> it found the very best plan 250 times.</p></li>
+    </ol>
+  </section>
+</main>
+</body>
+</html>
