@@ -25,7 +25,6 @@ Click the map to add a delivery, drag one to move it, and press "Start the day" 
 - **How good is it?** For 253 small days, every possible plan was tried as well. The planner found the best one on 250 of them, and was at most 1.2% off on the other three. Open `tests/planner.html` to run this test again.
 - **What it leaves out:** today's traffic, how much fits in a van, and customers who are only at home at certain times.
 
-The test is at http://localhost:8001/tests/planner.html while the app runs.
 
 ## Licences
 
